@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Insurance Cost Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 450px;
+            padding: 30px 35px;
+            border-radius: 14px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        label {
+            font-weight: 600;
+            color: #444;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1d2671;
+            box-shadow: 0 0 5px rgba(29,38,113,0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Medical Insurance Cost Predictor</h2>
+
+    <form action="{{ url_for('predict') }}" method="post">
+
+        <label>Age</label>
+        <input type="number" name="age" min="1" required>
+
+        <label>Gender</label>
+        <select name="sex" required>
+            <option value="" disabled selected>Select gender</option>
+            <option value="0">Female</option>
+            <option value="1">Male</option>
+        </select>
+
+        <label>Body Mass Index (BMI)</label>
+        <input type="float" step="0.1" name="bmi" required>
+
+        <label>Number of Children</label>
+        <input type="number" name="children" min="0" required>
+
+        <label>Smoker</label>
+        <select name="smoker" required>
+            <option value="" disabled selected>Are you a smoker?</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>Region</label>
+        <select name="region" required>
+            <option value="" disabled selected>Select region</option>
+            <option value="northwest">Northwest</option>
+            <option value="northeast">Northeast</option>
+            <option value="southeast">Southeast</option>
+            <option value="southwest">Southwest</option>
+        </select>
+
+        <button type="submit">Predict Insurance Cost</button>
+    </form>
+
+    <div class="note">
+        Machine Learning Project · Flask · Random Forest
+    </div>
+</div>
+
+</body>
+</html>

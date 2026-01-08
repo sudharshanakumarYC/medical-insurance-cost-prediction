@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-card {
+            background: white;
+            width: 420px;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            animation: popIn 0.7s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .sub-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .price-box {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .note {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: white;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-card">
+    <h2>Prediction Complete</h2>
+    <p class="sub-text">Based on the details you provided</p>
+
+    <div class="price-box">
+        ₹ {{ prediction }}
+    </div>
+
+    <p class="note">
+        This is an estimated medical insurance cost generated using a
+        machine learning model.
+    </p>
+
+    <a href="{{ url_for('home') }}">Predict Again</a>
+
+    <div class="footer">
+        Medical Insurance Cost Prediction · Flask · Random Forest
+    </div>
+</div>
+
+</body>
+</html>
